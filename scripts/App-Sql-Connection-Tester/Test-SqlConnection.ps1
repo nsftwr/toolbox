@@ -37,7 +37,7 @@ try {
 
 # Establishes the connection to the database
 Write-Output "Establishing a server connection"
-$connectionString = "Server=tcp:$($server).database.windows.net,1433;Initial Catalog=$database;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30"
+$connectionString = "Server=tcp:$($Server).database.windows.net,1433;Initial Catalog=$Database;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30"
 
 try {
 	$sqlConn = New-Object System.Data.SqlClient.SqlConnection
@@ -50,9 +50,9 @@ try {
 }
 
 # Run an SQL query to validate that you can authenticate and access the database
-Write-Output "Connected. Executing SQL 'SELECT * FROM sys.database_principals DP'"
+Write-Output "Connected. Executing SQL 'SELECT CURRENT_USER'"
 $command = $sqlConn.CreateCommand()
-$command.CommandText = "SELECT * FROM sys.database_principals DP"
+$command.CommandText = "SELECT CURRENT_USER"
 
 $reader = $command.ExecuteReader()
 Write-Output "Command Results:"
