@@ -8,15 +8,13 @@
     2. Go to Debug Console > Powershell. Above the terminal you will see a directory UI with a '+' icon. Click it to add a new file, and name it 'Test-SqlConnection.ps1'. Open that file and copy this script in and save it.
     3. Using the terminal run the script. This should return all of the database principals, including the apps managed identity that you've added beforehand
 #>
-$ErrorActionPreference = 'Stop'
-
-# Insert your server name and db name here
 
 param(
 	[String] $Server,
 	[String] $Database
 )
 
+$ErrorActionPreference = 'Stop'
 
 # Obtains the JWT as the Managed Identity
 Write-Output "Obtaining JWT"
